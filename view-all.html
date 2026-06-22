@@ -1,0 +1,733 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Memorials | YIW Eternal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #211915;
+      background: #fffaf4;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      min-height: 76px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(90, 60, 35, 0.12);
+      background: rgba(255, 250, 244, 0.94);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #b8860b;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #32251e;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .btn {
+      background: #b8860b;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      transition: .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(184, 134, 11, 0.25);
+    }
+
+    .hero-memorials {
+      padding: 80px 6% 60px;
+      background:
+        linear-gradient(120deg, rgba(28, 18, 13, 0.92), rgba(92, 59, 24, 0.78)),
+        url('assets/images/funeralposter.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+    }
+
+    .hero-inner {
+      max-width: 980px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #f1c453;
+      margin-bottom: 14px;
+    }
+
+    .hero-memorials h1 {
+      font-size: clamp(38px, 6vw, 70px);
+      line-height: 1;
+      margin: 0 0 16px;
+      letter-spacing: -2px;
+    }
+
+    .hero-memorials p {
+      max-width: 760px;
+      font-size: 24px;
+      line-height: 1.7;
+      color: #fff3df;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ghost-btn {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      background: transparent;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .page-section {
+      padding: 60px 6%;
+    }
+
+    .section-title {
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      margin: 0 0 10px;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      color: #5a4a3e;
+      font-size: 22px;
+      line-height: 1.7;
+      max-width: 780px;
+      margin: 0;
+    }
+
+    .toolbar.single-toolbar {
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      max-width: 720px;
+      display: flex;
+      background: white;
+      border: 1px solid rgba(90, 60, 35, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(70, 46, 25, .06);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: 0;
+      padding: 16px;
+      font-size: 16px;
+      outline: none;
+      background: transparent;
+    }
+
+    .search-box button {
+      border: 0;
+      background: #211915;
+      color: white;
+      padding: 0 22px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .archive-note {
+      margin-bottom: 28px;
+      color: #6b5848;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .memorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .memorial {
+      border: 1px solid rgba(90, 60, 35, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fffaf4;
+      box-shadow: 0 12px 30px rgba(70, 46, 25, .08);
+      transition: .25s ease;
+    }
+
+    .memorial:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo {
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+      background: #f3eee7;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.02));
+      pointer-events: none;
+    }
+
+    .memorial-body {
+      padding: 18px;
+    }
+
+    .date {
+      color: #8a6508;
+      font-weight: 900;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .memorial h3 {
+      font-size: 20px;
+      margin: 6px 0 8px;
+      line-height: 1.25;
+    }
+
+    .memorial-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: #7b6757;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .memorial p {
+      color: #5a4a3e;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    .small-card-btn {
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 50px 20px;
+      border: 1px dashed rgba(90, 60, 35, 0.2);
+      border-radius: 20px;
+      color: #6b5848;
+      background: #fff;
+      margin-top: 24px;
+    }
+
+    footer {
+      padding: 55px 6% 30px;
+      background: #211915;
+      color: white;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    footer a {
+      display: block;
+      color: #f3dfbd;
+      text-decoration: none;
+      margin: 10px 0;
+    }
+
+    footer p {
+      color: #d9c9b3;
+    }
+
+    .copyright {
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 22px;
+    }
+
+    .menu-btn {
+  display: none;
+  border: 0;
+  background: #211915;
+  color: white;
+  font-size: 24px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 16px 5%;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 5%;
+    right: 5%;
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.12);
+    border: 1px solid rgba(90, 60, 35, 0.12);
+    z-index: 999;
+  }
+
+  nav.open {
+    display: block;
+  }
+
+  nav a {
+    display: block;
+    margin: 14px 0;
+  }
+
+  nav .btn.small {
+    display: inline-block;
+    margin-top: 10px;
+  }
+}
+
+    @media(max-width: 900px) {
+      .site-header {
+        padding: 16px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-memorials {
+        padding: 70px 5% 50px;
+      }
+
+      .page-section,
+      footer {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .search-box button {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ <header class="site-header">
+  <a href="index.html" class="logo">YIW Eternal<span>.</span></a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    ☰
+  </button>
+
+  <nav id="nav">
+    <a href="#memorials">Memorials</a>
+    <a href="#services">Services</a>
+    <a href="#culture">Akuapem Tradition</a>
+    <a href="#register">Register Memorial</a>
+    <a href="#contact" class="btn small">Contact</a>
+  </nav>
+</header>
+  <section class="hero-memorials">
+    <div class="hero-inner">
+      <p class="eyebrow">Memorial Archive</p>
+      <h1>Remembering lives with honour, love and dignity.</h1>
+      <p>
+        Browse recent and past memorials, tribute pages, and celebration of life notices shared by families and communities. Every life deserves to be remembered beautifully.
+      </p>
+
+      <div class="hero-actions">
+        <a href="index.php#register" class="btn">Create a Memorial</a>
+        <a href="#all-memorials" class="ghost-btn">Browse Memorials</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="all-memorials">
+    <div class="section-title">
+      <h2>All Memorials</h2>
+      <p>
+        Explore a growing archive of memorial pages, remembrance tributes, and funeral notices from both recent and past years.
+      </p>
+    </div>
+
+    <div class="toolbar single-toolbar">
+      <div class="search-box">
+        <input type="text" id="memorialSearch" placeholder="Search memorials by name, town, family or year...">
+        <button type="button" onclick="filterMemorials()">Search</button>
+      </div>
+    </div>
+
+    <div class="archive-note">
+      Browse both recent and past memorials shared by families and loved ones.
+    </div>
+
+    <div class="memorial-grid" id="memorialGrid">
+
+      <article class="memorial" data-name="madam ama serwaa akropong akuapem 2026">
+        <div class="photo">
+          <img src="assets/images/yawopong.jpg" alt="Madam Ama Serwaa">
+        </div>
+        <div class="memorial-body">
+          <p class="date">July 18, 2026</p>
+          <h3>Madam Ama Serwaa</h3>
+          <div class="memorial-meta">
+            <span>Akropong-Akuapem</span>
+            <span>• 2026 Memorial</span>
+          </div>
+          <p>A loving mother, elder, and community pillar remembered with honour and gratitude.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=1">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="kwame mensah kumasi 2026">
+        <div class="photo">
+          <img src="assets/images/funeralposter.jpg" alt="Mr. Kwame Mensah">
+        </div>
+        <div class="memorial-body">
+          <p class="date">August 2, 2026</p>
+          <h3>Mr. Kwame Mensah</h3>
+          <div class="memorial-meta">
+            <span>Kumasi</span>
+            <span>• 2026 Memorial</span>
+          </div>
+          <p>Celebrating faith, service, family, and a legacy of kindness through a life well lived.</p>
+          <a class="btn small-card-btn" href="view.html">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="adwoa boatemaa aburi 2026">
+        <div class="photo">
+          <img src="assets/images/abena.jpg" alt="Mrs. Adwoa Boatemaa">
+        </div>
+        <div class="memorial-body">
+          <p class="date">September 5, 2026</p>
+          <h3>Mrs. Adwoa Boatemaa</h3>
+          <div class="memorial-meta">
+            <span>Aburi</span>
+            <span>• 2026 Memorial</span>
+          </div>
+          <p>Honouring a beautiful life rooted in grace, generosity, and family unity.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=3">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="nana yaw opoku nsawam 2025">
+        <div class="photo">
+          <img src="assets/images/yawopong.jpg" alt="Nana Yaw Opoku">
+        </div>
+        <div class="memorial-body">
+          <p class="date">October 12, 2025</p>
+          <h3>Nana Yaw Opoku</h3>
+          <div class="memorial-meta">
+            <span>Nsawam</span>
+            <span>• 2025 Memorial</span>
+          </div>
+          <p>Remembered for wisdom, generosity, and unwavering devotion to family and community.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=4">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="esi hammond accra 2025">
+        <div class="photo">
+          <img src="assets/images/funeralposter.jpg" alt="Esi Hammond">
+        </div>
+        <div class="memorial-body">
+          <p class="date">November 8, 2025</p>
+          <h3>Esi Hammond</h3>
+          <div class="memorial-meta">
+            <span>Accra</span>
+            <span>• 2025 Memorial</span>
+          </div>
+          <p>A graceful soul whose kindness touched many lives and remains cherished in memory.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=5">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="kofi asante takoradi 2025">
+        <div class="photo">
+          <img src="assets/images/rest1.jpg" alt="Kofi Asante">
+        </div>
+        <div class="memorial-body">
+          <p class="date">December 3, 2025</p>
+          <h3>Kofi Asante</h3>
+          <div class="memorial-meta">
+            <span>Takoradi</span>
+            <span>• 2025 Memorial</span>
+          </div>
+          <p>Celebrating a life of hard work, faith, and devotion to family and loved ones.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=6">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="akosua frimpoma koforidua 2024">
+        <div class="photo">
+          <img src="assets/images/rest2.jpg" alt="Akosua Frimpoma">
+        </div>
+        <div class="memorial-body">
+          <p class="date">January 14, 2024</p>
+          <h3>Akosua Frimpoma</h3>
+          <div class="memorial-meta">
+            <span>Koforidua</span>
+            <span>• 2024 Memorial</span>
+          </div>
+          <p>A life celebrated with songs, prayer, family, and heartfelt remembrance.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=7">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="seth boakye tema 2024">
+        <div class="photo">
+          <img src="assets/images/rest3.jpg" alt="Seth Boakye">
+        </div>
+        <div class="memorial-body">
+          <p class="date">February 20, 2024</p>
+          <h3>Seth Boakye</h3>
+          <div class="memorial-meta">
+            <span>Tema</span>
+            <span>• 2024 Memorial</span>
+          </div>
+          <p>A tribute to a beloved father and mentor whose warmth and wisdom shaped many lives.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=8">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="naa dodoo accra 2023">
+        <div class="photo">
+          <img src="assets/images/rest4.webp" alt="Naa Dodoo">
+        </div>
+        <div class="memorial-body">
+          <p class="date">June 10, 2023</p>
+          <h3>Naa Dodoo</h3>
+          <div class="memorial-meta">
+            <span>Accra</span>
+            <span>• 2023 Memorial</span>
+          </div>
+          <p>Honouring a gentle soul whose laughter, generosity, and grace left a lasting impact.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=9">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="yaw darko cape coast 2023">
+        <div class="photo">
+          <img src="assets/images/yawopong.jpg" alt="Yaw Darko">
+        </div>
+        <div class="memorial-body">
+          <p class="date">August 30, 2023</p>
+          <h3>Yaw Darko</h3>
+          <div class="memorial-meta">
+            <span>Cape Coast</span>
+            <span>• 2023 Memorial</span>
+          </div>
+          <p>Remembered with love for his kindness, discipline, humour, and care for his family.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=10">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="mavis aryee ho 2022">
+        <div class="photo">
+          <img src="assets/images/funeralposter.jpg" alt="Mavis Aryee">
+        </div>
+        <div class="memorial-body">
+          <p class="date">April 16, 2022</p>
+          <h3>Mavis Aryee</h3>
+          <div class="memorial-meta">
+            <span>Ho</span>
+            <span>• 2022 Memorial</span>
+          </div>
+          <p>A cherished mother and friend remembered for compassion, hospitality, and strength.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=11">View Memorial</a>
+        </div>
+      </article>
+
+      <article class="memorial" data-name="kwabena poku sunyani 2021">
+        <div class="photo">
+          <img src="assets/images/rest1.jpg" alt="Kwabena Poku">
+        </div>
+        <div class="memorial-body">
+          <p class="date">December 1, 2021</p>
+          <h3>Kwabena Poku</h3>
+          <div class="memorial-meta">
+            <span>Sunyani</span>
+            <span>• 2021 Memorial</span>
+          </div>
+          <p>Celebrating a life marked by humility, service, family devotion, and community respect.</p>
+          <a class="btn small-card-btn" href="memorial-details.php?id=12">View Memorial</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No memorials found</h3>
+      <p>Try searching by another name, town, family name, or year.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>YIW<span style="color:#b8860b;">Eternal</span></h3>
+        <p>
+          Preserving memories, honouring lives, and helping families share memorials, tribute pages, and remembrance notices beautifully online.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.php">Home</a>
+        <a href="index.php#memorials">Featured Memorials</a>
+        <a href="index.php#register">Create Memorial</a>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <a href="index.php#contact">Contact</a>
+        <a href="index.php#about">About</a>
+        <a href="index.php#services">Services</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2026 YIW Eternal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('memorialSearch');
+    const memorialGrid = document.getElementById('memorialGrid');
+    const memorials = memorialGrid.querySelectorAll('.memorial');
+    const emptyState = document.getElementById('emptyState');
+
+    function filterMemorials() {
+      const searchValue = searchInput.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      memorials.forEach(memorial => {
+        const name = memorial.dataset.name || '';
+
+        if (name.includes(searchValue)) {
+          memorial.style.display = 'block';
+          visibleCount++;
+        } else {
+          memorial.style.display = 'none';
+        }
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', filterMemorials);
+
+
+    
+  const menuBtn = document.getElementById("menuBtn");
+  const nav = document.getElementById("nav");
+
+  menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("open");
+  });
+ 
+  </script>
+
+</body>
+</html>
